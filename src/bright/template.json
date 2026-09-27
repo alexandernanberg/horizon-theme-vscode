@@ -75,7 +75,7 @@
     "editorCodeLens.foreground": "{{ ui.accentAlt }}{{ alpha.med }}",
     "editorBracketMatch.background": "{{ ui.accentAlt }}{{ alpha.med }}",
     "editorBracketMatch.border": "{{ ui.accentAlt }}{{ alpha.none }}",
-    "editorBracketHighlight.foreground1": "{{ syntax.jaffa }}",
+    "editorBracketHighlight.foreground1": "{{ syntax.thunderbird }}",
     "editorBracketHighlight.foreground2": "{{ syntax.amethyst }}",
     "editorBracketHighlight.foreground3": "{{ syntax.elm }}",
     "editorBracketHighlight.unexpectedBracket.foreground": "{{ ui.negative }}",

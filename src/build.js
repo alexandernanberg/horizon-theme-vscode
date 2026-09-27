@@ -20,6 +20,21 @@ const families = [
 const outDir = path.join(import.meta.dirname, '..', 'themes')
 const readJson = (file) => JSON.parse(fs.readFileSync(file, 'utf8'))
 
+// A misspelled placeholder renders as "", which is also a valid fontStyle,
+// so check every name against the view before rendering.
+function assertPlaceholders(template, view, name) {
+  const keys = mustache
+    .parse(template)
+    .filter(([type]) => type === 'name')
+    .map(([, key]) => key)
+  const missing = [...new Set(keys)].filter(
+    (key) => key.split('.').reduce((o, k) => o?.[k], view) === undefined,
+  )
+  if (missing.length > 0) {
+    throw new Error(`${name}: unknown placeholders: ${missing.join(', ')}`)
+  }
+}
+
 function validate(theme, name) {
   const errors = []
   for (const [key, value] of Object.entries(theme.colors)) {
@@ -47,7 +62,9 @@ for (const { dir, themes } of families) {
 
   for (const themeName of themes) {
     const variant = readJson(path.join(base, `${themeName}.json`))
-    const rendered = mustache.render(template, { ...variant, ...globals })
+    const view = { ...variant, ...globals }
+    assertPlaceholders(template, view, themeName)
+    const rendered = mustache.render(template, view)
     // JSON.parse fails loudly if the template renders to broken JSON.
     const theme = JSON.parse(rendered)
     validate(theme, themeName)

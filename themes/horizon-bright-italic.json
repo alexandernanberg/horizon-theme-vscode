@@ -75,7 +75,7 @@
     "editorCodeLens.foreground": "#F9CEC380",
     "editorBracketMatch.background": "#F9CEC380",
     "editorBracketMatch.border": "#F9CEC300",
-    "editorBracketHighlight.foreground1": "#F77D26",
+    "editorBracketHighlight.foreground1": "#DC3318",
     "editorBracketHighlight.foreground2": "#8A31B9",
     "editorBracketHighlight.foreground3": "#1D8991",
     "editorBracketHighlight.unexpectedBracket.foreground": "#F43E5C",
